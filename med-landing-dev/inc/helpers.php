@@ -149,9 +149,9 @@ function developer_get_doctor_photo_files($variant = 'portada') {
             'height_ratio' => 1.25,
         ],
         'semblanza' => [
-            'jpg'  => ['small' => 'dredgar-semblanza-540.jpg', 'large' => 'dredgar-semblanza-800.jpg'],
-            'webp' => ['small' => 'dredgar-semblanza-540.webp', 'large' => 'dredgar-semblanza-800.webp'],
-            'widths' => ['small' => 540, 'large' => 800],
+            'jpg'  => ['large' => 'dredgar-semblanza-800.jpg'],
+            'webp' => ['small' => 'dredgar-semblanza-400.webp', 'medium' => 'dredgar-semblanza-640.webp', 'large' => 'dredgar-semblanza-800.webp'],
+            'widths' => ['small' => 400, 'medium' => 640, 'large' => 800],
             'height_ratio' => 1.25,
         ],
     ];

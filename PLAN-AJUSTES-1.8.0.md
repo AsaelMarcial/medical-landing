@@ -80,7 +80,8 @@ Respaldos automáticos externos, email admin real, actualización de plugins, oc
 - [x] Respaldo en VPS (`backups/20261209-before-180/`), staging y producción: `bb59fab` publicado. Ajuste `18672db` (ancho del widget botón) en GitHub, **pendiente de desplegar**: el sistema de permisos de la sesión SSH espera aprobación del usuario.
 - [x] QA público en navegador: hero, galería, calendario Doctoralia (escritorio), móvil ES/EN sin desbordes, consola limpia. Lighthouse 1.8.0 móvil 98/99/100/100.
 - [x] Análisis UX/SEO y mejoras 1.8.1 implementadas en local (ver sección 5).
-- [ ] Publicar 1.8.1 (incluye `18672db`) y QA.
+- [x] 1.8.1 (`c45a7c9`) publicada con respaldo `backups/20261209-before-181`; QA en navegador correcto. Lighthouse móvil 96/100/100/100.
+- [ ] 1.8.2: semblanza recomprimida (400/640/800) y marco del calendario más ancho en móvil — publicar y medir.
 
 ## 4. Pendientes con el médico
 - Aviso de privacidad: agregar a Doctoralia como tercero que recibe datos de reserva (texto legal aprobado; no se modificó).
@@ -129,6 +130,9 @@ Avisos: `image-redundant-alt` (alt de la galería repetía el pie de foto) y ~19
 3. **Horarios**: siguen sin publicarse. Si se confirman, agregarlos a schema `openingHoursSpecification` y al perfil de Google.
 4. **Search Console**: revisar con sesión iniciada la indexación tras 1.8.x y solicitar reindexación de Inicio y Contacto.
 5. **Contenido E-E-A-T**: biografía revisada por el médico, fecha de revisión médica en páginas de enfermedades y blog/FAQ clínico (Fase 2), siempre con aprobación médica.
+
+### 5.4 bis Servidor
+- Nginx sirve HTTP/1.1 (Lighthouse `uses-http2`). Activar `http2` en el `listen 443` aplica a todos los sitios del puerto (orza.mx, etc.); hacerlo en una ventana coordinada.
 
 ### 5.5 Pendientes con el médico (nuevos)
 - Confirmar la respuesta «¿Qué debo llevar a mi primera consulta?».
