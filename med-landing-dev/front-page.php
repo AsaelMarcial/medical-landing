@@ -10,9 +10,9 @@ get_header(); ?>
 
     <?php get_template_part('template-parts/sections/hero'); ?>
 
-    <?php get_template_part('template-parts/sections/about-preview'); ?>
-
     <?php get_template_part('template-parts/sections/booking', null, ['placement' => 'home-booking']); ?>
+
+    <?php get_template_part('template-parts/sections/about-preview'); ?>
 
     <?php get_template_part('template-parts/sections/procedures'); ?>
 

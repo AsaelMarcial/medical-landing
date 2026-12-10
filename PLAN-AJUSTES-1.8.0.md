@@ -137,3 +137,12 @@ Avisos: `image-redundant-alt` (alt de la galería repetía el pie de foto) y ~19
 ### 5.5 Pendientes con el médico (nuevos)
 - Confirmar la respuesta «¿Qué debo llevar a mi primera consulta?».
 - Confirmar el código postal de Torre Hakim.
+
+## 6. Versión 1.8.3–1.8.4 (2026-12-09)
+
+- **1.8.3** (`4c97d8c`): `inc/security.php` oculta la enumeración de usuarios para visitantes anónimos (`/wp-json/wp/v2/users`, `?author=N` → 404, autor en oEmbed). Se despliega dentro del endurecimiento del servidor.
+- **1.8.4**: por preferencia del usuario, el orden de Inicio pasa a **Hero → Agenda en línea (Doctoralia) → Presentación del doctor** → Procedimientos → Enfermedades → Formación → Galería → FAQ → Consultorios → Redes → CTA.
+  - Para no penalizar la carga inicial, el script de Doctoralia se inyecta solo cuando la sección está a ≤150 px de entrar en pantalla (antes 600 px) o al pulsar «Agendar cita».
+  - El marco del calendario reserva 44rem de alto para que la página no salte cuando aparece el iframe (~740 px).
+- [ ] Endurecimiento del servidor (sesión «Endurecer seguridad del VPS»): respaldos automáticos, 8081 solo local, 3306 tras inventario, plugins, HTTP/2, llave SSH + fail2ban.
+- [ ] Desplegar 1.8.4 y medir Lighthouse.

@@ -171,8 +171,8 @@
   .btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-white px-5 py-3 font-semibold text-primary transition-colors hover:bg-primary hover:text-white; }
   .btn-doctoralia { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-white transition-colors hover:bg-primary; }
   #agenda-en-linea, #practica-clinica { scroll-margin-top: 6rem; }
-  .booking-widget-frame { @apply -mx-2 min-h-80 rounded-2xl border border-primary/15 bg-surface p-2 sm:mx-0 sm:p-6; }
-  .booking-widget-frame .doctoralia-widget { @apply flex min-h-64 items-center justify-center; }
+  .booking-widget-frame { @apply -mx-2 rounded-2xl border border-primary/15 bg-surface p-2 sm:mx-0 sm:p-6; min-height: 44rem; }
+  .booking-widget-frame .doctoralia-widget { @apply flex items-center justify-center; min-height: 42rem; }
   .booking-widget-frame .doctoralia-widget.is-loaded { @apply block min-h-0; }
   .doctoralia-widget iframe { width: 100% !important; max-width: 100%; border: 0; }
   .doctoralia-widget-button { width: 100%; max-width: 24rem; }

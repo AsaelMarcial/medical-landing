@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     widgetObserver.disconnect();
                     loadDoctoralia();
                 }
-            }, { rootMargin: '600px 0px' });
+            }, { rootMargin: '0px 0px 150px 0px' });
             doctoraliaWidgets.forEach((widget) => widgetObserver.observe(widget));
         } else {
             loadDoctoralia();
