@@ -175,6 +175,8 @@
   .booking-widget-frame .doctoralia-widget { @apply flex min-h-64 items-center justify-center; }
   .booking-widget-frame .doctoralia-widget.is-loaded { @apply block min-h-0; }
   .doctoralia-widget iframe { width: 100% !important; max-width: 100%; border: 0; }
+  .doctoralia-widget-button { width: 100%; max-width: 24rem; }
+  .doctoralia-widget-button.is-loaded { min-height: 13rem; }
   .gallery-grid { @apply grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4; }
   .gallery-item { @apply m-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary/10; }
   .gallery-item img { @apply block aspect-[4/5] h-auto w-full object-cover; }
