@@ -144,5 +144,14 @@ Avisos: `image-redundant-alt` (alt de la galería repetía el pie de foto) y ~19
 - **1.8.4**: por preferencia del usuario, el orden de Inicio pasa a **Hero → Agenda en línea (Doctoralia) → Presentación del doctor** → Procedimientos → Enfermedades → Formación → Galería → FAQ → Consultorios → Redes → CTA.
   - Para no penalizar la carga inicial, el script de Doctoralia se inyecta solo cuando la sección está a ≤150 px de entrar en pantalla (antes 600 px) o al pulsar «Agendar cita».
   - El marco del calendario reserva 44rem de alto para que la página no salte cuando aparece el iframe (~740 px).
-- [ ] Endurecimiento del servidor (sesión «Endurecer seguridad del VPS»): respaldos automáticos, 8081 solo local, 3306 tras inventario, plugins, HTTP/2, llave SSH + fail2ban.
-- [ ] Desplegar 1.8.4 y medir Lighthouse.
+- [x] Endurecimiento del servidor (2026-12-09):
+  - 1.8.3 publicada: `/wp-json/wp/v2/users` y `?author=1` → 404.
+  - Respaldos automáticos diarios 03:30 (`/usr/local/sbin/med-landing-backup.sh`, timer `med-landing-backup.timer`, 14 copias en `backups/auto/`). **Falta copia externa.**
+  - 8081 solo en `127.0.0.1` y reglas UFW eliminadas.
+  - **3306 sin cambios:** pos-texano usa el MariaDB del host por la IP pública (desde la red Docker `texano_default` 172.19.0.0/16). Propuesta: `ufw allow from 172.19.0.0/16 to any port 3306 proto tcp`, quitar «Anywhere», fijar la subred en su compose y revisar el usuario `root@'%'`.
+  - Plugins: Polylang 3.9.3, Rank Math 1.0.284, Site Kit 1.193.0, Fluent Forms 6.2.18 (inactivo); `hello` y `akismet` borrados.
+  - HTTP/2 activo en los tres dominios (respaldo `/root/nginx-backup-20261209-pre-http2.tgz`).
+  - Llave SSH `codex-med-landing-vps` (este equipo) en `authorized_keys` y fail2ban para sshd; contraseña root todavía activa.
+  - Incidente: ~35 s de errores 500 (23:37:52–23:38:27) porque el `.env` de staging compartía `COMPOSE_PROJECT_NAME` con producción; corregido a `med_landing_170_stage`, base íntegra.
+  - Observación: orza.mx ya respondía 502 antes del trabajo (sus servicios 3000/8000 no están corriendo); 3001/8001 siguen expuestos porque Docker se salta UFW.
+- [x] 1.8.4 (`c36ebf7`) publicada por SSH directo (llave de este equipo); 5 rutas 200, orden verificado, logs limpios. Staging sigue en 1.8.2. Lighthouse: móvil 99/100/100/100 (LCP 2.0 s, CLS 0, Doctoralia no carga al inicio); escritorio 100/100/78/100 (LCP 0.8 s, CLS 0). El 78 de buenas prácticas en escritorio viene de las cookies de terceros del iframe de Doctoralia, visible desde la carga; no afecta Core Web Vitals.

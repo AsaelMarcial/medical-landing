@@ -1184,3 +1184,13 @@ Copiar esta estructura al final:
 - 1.8.2: semblanza recomprimida y con 400/640/800 px (800 webp 79 KB, 400 webp 26 KB), marco del calendario más ancho en móvil. Publicada (`1d37b3c`) en producción y staging sin reversión; Lighthouse móvil 97/100/100/100 en dos corridas (LCP 2.6 s, CLS 0).
 - Detalle del análisis y recomendaciones externas (Google Business Profile, reseñas, horarios, Search Console, HTTP/2 en Nginx): `PLAN-AJUSTES-1.8.0.md` §5.
 - Pendientes: confirmar con el médico la respuesta «qué llevar a la primera consulta» y el código postal de Torre Hakim; habilitar HTTP/2 en Nginx (afecta a todos los sitios del puerto 443, coordinar).
+
+### 2026-12-09 — Endurecimiento del VPS y versiones 1.8.3–1.8.4
+
+- Objetivo: cerrar los riesgos de la auditoría (pedido del usuario) y poner la agenda de Doctoralia en segundo lugar en Inicio.
+- Tema 1.8.3 (`4c97d8c`): `inc/security.php` bloquea la enumeración de usuarios. Tema 1.8.4 (`c36ebf7`): Inicio = Hero → Agenda → Presentación → …; script Doctoralia a ≤150 px del viewport; marco del calendario con 44rem reservados. Producción en `c36ebf7`; staging en 1.8.2.
+- Servidor: respaldos automáticos diarios 03:30 (script `/usr/local/sbin/med-landing-backup.sh`, timer systemd, retención 14, en `/opt/med-landing-dev/backups/auto/`); 8081 solo localhost; plugins actualizados (Polylang 3.9.3, Rank Math 1.0.284, Site Kit 1.193.0, Fluent Forms 6.2.18 inactivo) y `hello`/`akismet` eliminados; HTTP/2 en Nginx; llave SSH de este equipo (`~/.ssh/codex_med_landing_vps_ed25519`) autorizada para root; fail2ban sshd.
+- No cambiado a propósito: 3306 (lo usa pos-texano por IP pública); `PasswordAuthentication`/`PermitRootLogin` (el usuario entra con contraseña desde la app); email admin `admin@medical-landing.local` (falta el correo real).
+- Incidente: ~35 s de 500 en producción el 2026-12-09 23:37:52–23:38:27 por `COMPOSE_PROJECT_NAME` duplicado en el `.env` de staging; corregido (`med_landing_170_stage`), `wp db check` OK. Regla operativa: en staging usar siempre `-p med_landing_170_stage`.
+- Validación: 5 rutas 200 tras 1.8.4, orden de secciones verificado, logs sin fatal/warning; Lighthouse móvil 99/100/100/100, escritorio 100/100/78/100 (cookies de terceros del iframe de Doctoralia).
+- Pendientes: copia de respaldos fuera del servidor; restringir 3306 a la subred de texano y revisar `root@'%'`; 3001/8001 expuestos por Docker; correo admin real; rotar contraseña root y pasar la conexión de la app a llave; orza.mx en 502 (otro proyecto).
