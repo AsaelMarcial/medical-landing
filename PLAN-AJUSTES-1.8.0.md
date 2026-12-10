@@ -81,7 +81,7 @@ Respaldos automáticos externos, email admin real, actualización de plugins, oc
 - [x] QA público en navegador: hero, galería, calendario Doctoralia (escritorio), móvil ES/EN sin desbordes, consola limpia. Lighthouse 1.8.0 móvil 98/99/100/100.
 - [x] Análisis UX/SEO y mejoras 1.8.1 implementadas en local (ver sección 5).
 - [x] 1.8.1 (`c45a7c9`) publicada con respaldo `backups/20261209-before-181`; QA en navegador correcto. Lighthouse móvil 96/100/100/100.
-- [ ] 1.8.2: semblanza recomprimida (400/640/800) y marco del calendario más ancho en móvil — publicar y medir.
+- [x] 1.8.2 (`1d37b3c`) publicada en producción y staging: semblanza recomprimida (400/640/800) y marco del calendario más ancho en móvil. Lighthouse móvil (2 corridas): 97/100/100/100, LCP 2.6 s, CLS 0.
 
 ## 4. Pendientes con el médico
 - Aviso de privacidad: agregar a Doctoralia como tercero que recibe datos de reserva (texto legal aprobado; no se modificó).
