@@ -429,6 +429,8 @@ med-landing-dev/
 
 > **Estado VPS 2026-09-22**: tema 1.6.7 y commit `6b13c3d` desplegados sin diferencias frente a GitHub. WordPress 7.1.1 está actualizado; certificado vigente hasta 2026-12-08. `8081/tcp` y `3306/tcp` siguen permitidos por UFW; restringirlos solo después de revisar dependencias de las otras pilas del servidor.
 
+> **Incidente VPS 2026-09-24**: el despliegue del bot musical expuso la falta de margen de un host con 1.8 GiB de RAM y sin swap. El kernel eliminó Java/Lavalink por OOM, `systemd-journald` falló por watchdog, Lavalink entró en un bucle de aproximadamente 2,721 reinicios y se degradó la conectividad/DNS del servidor. Un ciclo limpio recuperó todas las pilas y se añadió swap persistente de 2 GiB con `vm.swappiness=10`. Producción médica, staging, Texano y `marushan` quedaron activos; bot/Lavalink saludables y páginas públicas en `200`. Pendiente rotar la contraseña root compartida y restaurar acceso SSH por clave.
+
 1. Confirmar versión de WordPress y PHP, Multisite, plugins activos y restricciones del hosting.
 2. Ejecutar `npm run build` y validar que `style.css` conserve el header requerido por WordPress.
 3. Instalar o actualizar `med-landing-dev/` en `wp-content/themes/`.

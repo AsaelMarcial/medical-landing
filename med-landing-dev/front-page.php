@@ -18,6 +18,10 @@ get_header(); ?>
 
     <?php get_template_part('template-parts/sections/trust-section'); ?>
 
+    <?php get_template_part('template-parts/sections/gallery'); ?>
+
+    <?php get_template_part('template-parts/sections/booking', null, ['placement' => 'home-booking']); ?>
+
     <?php get_template_part('template-parts/sections/locations'); ?>
 
     <?php get_template_part('template-parts/sections/social'); ?>

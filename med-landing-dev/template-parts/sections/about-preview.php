@@ -9,7 +9,11 @@
                     if ($about_page && has_post_thumbnail($about_page->ID)) :
                         echo get_the_post_thumbnail($about_page->ID, 'large', ['class' => 'w-full h-full object-cover']);
                     else : ?>
-                        <?php get_template_part('template-parts/components/brand-portrait', null, ['fill' => true]); ?>
+                        <?php get_template_part('template-parts/components/doctor-portrait', null, [
+                            'variant' => 'semblanza',
+                            'sizes'   => '(min-width: 1024px) 36rem, 90vw',
+                            'class'   => 'h-full w-full object-cover',
+                        ]); ?>
                     <?php endif; ?>
                 </div>
                 <!-- Accent decoration -->

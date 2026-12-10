@@ -8,9 +8,14 @@
                 <p class="text-base font-semibold text-primary mb-7"><?php echo esc_html(developer_text('Consultorios en Torre Hakim y Policlinica Óptima', 'Consultations at Torre Hakim and Policlinica Óptima')); ?></p>
                 <div class="flex flex-wrap gap-3 items-center mb-7">
                     <?php developer_whatsapp_button(['placement' => 'hero']); ?>
-                    <a href="<?php echo esc_url(developer_get_page_url('nefrologo-xalapa')); ?>" class="inline-flex min-h-12 items-center px-3 font-semibold text-secondary"><?php echo esc_html(developer_text('Ver consultorios', 'View locations')); ?> <span aria-hidden="true" class="ml-2">→</span></a>
+                    <?php if (developer_get_doctoralia_url()) : ?>
+                        <a href="#agenda-en-linea" class="btn-outline" data-doctoralia-cta data-cta-placement="hero"><?php echo esc_html(developer_text('Agenda en línea', 'Book online')); ?></a>
+                    <?php endif; ?>
                 </div>
-                <p class="text-sm text-text-muted"><?php echo esc_html(developer_text('Certificación CMN 2025–2030 · Citas exclusivamente por WhatsApp', 'CMN certification 2025–2030 · Appointments exclusively via WhatsApp')); ?></p>
+                <div class="mb-7">
+                    <a href="<?php echo esc_url(developer_get_page_url('nefrologo-xalapa')); ?>" class="inline-flex min-h-12 items-center font-semibold text-secondary"><?php echo esc_html(developer_text('Ver consultorios', 'View locations')); ?> <span aria-hidden="true" class="ml-2">→</span></a>
+                </div>
+                <p class="text-sm text-text-muted"><?php echo esc_html(developer_text('Certificación CMN 2025–2030 · Citas por WhatsApp o Doctoralia', 'CMN certification 2025–2030 · Appointments via WhatsApp or Doctoralia')); ?></p>
             </div>
             <div class="flex justify-center">
                 <div class="relative w-full max-w-md lg:max-w-lg">

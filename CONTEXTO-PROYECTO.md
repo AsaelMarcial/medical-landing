@@ -3,7 +3,33 @@
 > Fuente viva de verdad del proyecto. Leer este archivo completo antes de trabajar.
 > Actualizar el estado afectado y agregar una entrada acumulativa a la bitácora después de cada cambio.
 
+### Estado documental — 2026-12-09
+
+- Se añadió `TRANSFERENCIA-CONTEXTO.md` como guía compacta de continuidad para otro chat/IA. Resume decisiones actuales y advierte sobre datos históricos desactualizados.
+- Se creó en el Escritorio `Medical-Landing-Paquete-Traspaso-2026-12-09.zip`, con el repositorio/documentación/assets (103 archivos verificados). Excluye `.git`, `node_modules` y patrones de archivos de claves/entorno.
+- El paquete no contiene credenciales. La guía indica el archivo privado de accesos reportado en VPS y recomienda transferir secretos por un canal seguro.
+- Auditorías productivas disponibles siguen siendo de septiembre/octubre de 2026; confirmar dominio, versión y TLS en vivo antes de publicar. No se conectó al servidor para este trabajo.
+
+### Incidente operativo recuperado — 2026-09-24
+
+- La VPS IONOS `74.208.222.71` dejó de responder por SSH, HTTP, HTTPS y los puertos públicos conocidos `8081`, `3001` y `8001`, aunque DNS continuaba resolviendo correctamente. El host seguía encendido, pero su red/DNS se encontraba degradada.
+- Causa raíz confirmada en `journalctl`: el 2026-09-23 a las 04:00 el host, con 1.8 GiB de RAM y sin swap, agotó memoria; el kernel mató Java/Lavalink y `systemd-journald` falló por watchdog. Lavalink quedó en un bucle que acumuló aproximadamente 2,721 reinicios y Docker registró fallos continuos para alcanzar los DNS del proveedor.
+- Se ejecutó un ciclo limpio de apagado/arranque desde IONOS, tras el cual `https://nefrologoedgar.com.mx`, sus rutas ES/EN y `http://74.208.222.71:8081` respondieron `200`; el frontend en `3001` respondió `200` y el backend en `8001` volvió a aceptar conexiones.
+- Mitigación permanente: `/swapfile` de 2 GiB, permisos `600`, entrada persistente en `/etc/fstab` y `vm.swappiness=10` en `/etc/sysctl.conf`. Respaldos previos: `/etc/fstab.bak-20260924-memory` y `/etc/sysctl.conf.bak-20260924-memory`.
+- Estado posterior: Docker y Nginx activos y habilitados; producción médica, staging 1.7.0, Texano y `marushan` activos. Bot y Lavalink saludables, conectados a Discord, sin reinicios ni OOM tras el arranque. Nginx validó sintaxis y el host conservaba 51 GiB libres.
+- Seguridad pendiente: no hay claves en `/root/.ssh/authorized_keys`; el acceso actual depende de contraseña root. Rotar la contraseña compartida y restaurar acceso por clave en una tarea coordinada.
+
 ## 1. Estado Ejecutivo
+
+### Seguimiento SEO — 2026-10-20
+
+Revisión pública de cuatro semanas completada el 20/10/2026: sitemap HTTP 200 con 54 URLs; todas responden 200, canonical propio, sin noindex y con hreflang ES/EN recíproco coherente. Las cuatro redirecciones históricas comprobadas son 301 directas al destino correcto. Las seis rutas literales con asterisco y /author/ ES/EN conservan 404 real con noindex. robots.txt anuncia el sitemap y permite rastreo público. No fue posible acceder al navegador autenticado: herramienta Computer Use sin conexión nativa, incluso tras reintento y reinicio de sesión. Por tanto, el estado actual en Search Console no se ha confirmado; última evidencia autenticada válida: 07/10/2026. Seguimiento programado de cuatro semanas ejecutado, con esta limitación.
+
+
+### Seguimiento SEO — 2026-10-07
+
+Seguimiento SEO de dos semanas realizado el 2026-10-07 (México). Search Console autenticado: sitemap Correcto, última lectura 4/10/2026, 54 URLs descubiertas. Inspección individual confirma indexadas Proteinuria ES/EN y las tres páginas EN de enfermedad renal crónica, alteraciones electrolíticas e infecciones urinarias recurrentes. Rastreo público: 54/54 URLs con 200, canonical propio, alternates ES/EN y sin noindex; redirecciones antiguas 301 directas. Próxima revisión: cuatro semanas desde el 22/09, alrededor del 20/10.
+
 
 ### Actualización 1.7.1 — 2026-09-22
 
@@ -1093,3 +1119,41 @@ Copiar esta estructura al final:
 - El enlace SEP permite consultar; no se afirma haber verificado los registros individuales. Ampliaciones clínicas siguen pendientes de autorización médica.
 
 - Publicación 1.7.1 completada: `209678b` en GitHub y servidor. QA repetido sobre dominio público correcto en ambos idiomas y cuatro anchos. Sin modificaciones de base de datos ni reinicios de otros proyectos.
+
+### 2026-09-24 — Recuperación de VPS apagada
+
+- Objetivo: recuperar las páginas y pilas Docker después de que todos los servicios públicos dejaran de responder tras el despliegue reciente de un bot musical.
+- Cambios: se realizó un ciclo limpio de apagado/arranque de la VPS `74.208.222.71` desde IONOS Cloud Panel. Después se creó `/swapfile` de 2 GiB, se agregó a `/etc/fstab` y se fijó `vm.swappiness=10`; se respaldaron ambos archivos antes de modificarlos. No se modificaron código, Compose, Nginx, firewall, volúmenes ni bases de datos.
+- Diagnóstico externo: antes del ciclo, DNS resolvía a la IP correcta pero SSH, HTTP, HTTPS, `8081`, `3001` y `8001` expiraban. Después, el sitio médico y WordPress directo respondieron `200`, el frontend de la otra pila respondió `200` y el backend volvió a aceptar conexiones.
+- Causa raíz: el host de 1.8 GiB no tenía swap. El 2026-09-23 a las 04:00 el kernel ejecutó el OOM killer sobre Java/Lavalink, `systemd-journald` falló por watchdog y el contenedor de Lavalink acumuló cerca de 2,721 reinicios; los logs posteriores muestran pérdida persistente de conectividad hacia los DNS de IONOS.
+- Revisión del bot: `compose.yaml` usa el proyecto `marushan`, una red interna sin puertos publicados, `restart: unless-stopped`, rotación de logs y límites de memoria que suman 736 MB. Sus scripts versionados no ejecutan `shutdown`, `poweroff`, `halt` ni `reboot`. El bot no colisionó por puertos, pero su carga Java expuso la falta de margen de memoria del VPS compartido.
+- Validación: Nginx correcto; Docker y Nginx activos/habilitados; nueve contenedores activos, bases médicas saludables, bot y Lavalink saludables, cero reinicios y cero OOM después del arranque; Discord conectado; DNS resuelve; Home ES/EN y frontend Texano respondieron `200`; swap activa con 2 GiB disponibles; disco al 34% con 51 GiB libres.
+- Pendiente: rotar la contraseña root que fue compartida durante la recuperación y restaurar acceso por clave pública; no existen claves autorizadas actualmente. Considerar retirar el staging persistente o ampliar RAM si se agregan más servicios pesados.
+
+
+### 2026-10-07 — Primera revisión programada SEO
+
+- Seguimiento SEO de dos semanas realizado el 2026-10-07 (México). Search Console autenticado: sitemap Correcto, última lectura 4/10/2026, 54 URLs descubiertas. Inspección individual confirma indexadas Proteinuria ES/EN y las tres páginas EN de enfermedad renal crónica, alteraciones electrolíticas e infecciones urinarias recurrentes. Rastreo público: 54/54 URLs con 200, canonical propio, alternates ES/EN y sin noindex; redirecciones antiguas 301 directas. Próxima revisión: cuatro semanas desde el 22/09, alrededor del 20/10.
+- Informe de cobertura actualizado al 3/10: 61 indexadas, 29 excluidas (9 noindex, 8 redirecciones, 8 errores 404, 4 rastreadas sin indexar). El total histórico de Google no equivale a las 54 URLs del sitemap.
+- Los cuatro ejemplos sin indexar ahora son feeds de búsquedas search_term_string y {search_term_string}, en ES/EN; los servicios originales ya no figuran en ese grupo.
+- Los ocho 404 son las seis rutas literales con asterisco más /author/ y /en/author/. Las seis rutas con asterisco se comprobaron públicamente: 404 real, noindex, sin canonical; no redirigir artificialmente.
+- robots.txt permite rastreo público y anuncia sitemap_index.xml. No se publicaron cambios ni textos clínicos; no se modificó el servidor ni otros proyectos.
+- Archivo actualizado: CONTEXTO-PROYECTO.md. Conservados cambios locales preexistentes en este archivo y Plan.md. Pendiente revisión de cuatro semanas y seguimiento de exclusiones auxiliares.
+
+
+### 2026-10-20 — Revisión SEO de cuatro semanas
+
+- Revisión pública de cuatro semanas completada el 20/10/2026: sitemap HTTP 200 con 54 URLs; todas responden 200, canonical propio, sin noindex y con hreflang ES/EN recíproco coherente. Las cuatro redirecciones históricas comprobadas son 301 directas al destino correcto. Las seis rutas literales con asterisco y /author/ ES/EN conservan 404 real con noindex. robots.txt anuncia el sitemap y permite rastreo público. No fue posible acceder al navegador autenticado: herramienta Computer Use sin conexión nativa, incluso tras reintento y reinicio de sesión. Por tanto, el estado actual en Search Console no se ha confirmado; última evidencia autenticada válida: 07/10/2026. Seguimiento programado de cuatro semanas ejecutado, con esta limitación.
+- Objetivo: comparar salud técnica e indexación tras 1.7.0. Archivo modificado: CONTEXTO-PROYECTO.md, conservando cambios locales previos.
+- Sin cambios de código, contenido clínico, producción ni otros proyectos. No se interpreta HTTP 200 como prueba de indexación.
+- Pendiente: consulta autenticada de Search Console cuando vuelva a estar disponible el acceso al navegador.
+
+
+### 2026-12-09 — Paquete de contexto para traspaso a otra IA
+
+- Objetivo: crear una guía autónoma y un ZIP del repositorio para retomar el proyecto desde otro chat.
+- Archivos modificados: `TRANSFERENCIA-CONTEXTO.md`, `CONTEXTO-PROYECTO.md`; paquete de distribución en el Escritorio.
+- Decisiones: la guía distingue decisiones actuales de datos históricos y resume objetivo, evolución, arquitectura, diseño, operación, enlaces, documentos, riesgos y pendientes. El paquete incluye código, documentación y assets; excluye `.git` y `node_modules`.
+- Seguridad: no se incorporan contraseñas, llaves privadas, tokens ni `DEPLOYMENT.md` del VPS. Se documenta la ruta privada de acceso y la rotación pendiente.
+- Validación: se revisaron instrucciones, contexto maestro, estado Git, rama/remoto, package.json, guía de despliegue, revisión clínica y estructura de assets. La fecha/estado productivo y TLS requieren comprobación en vivo; no se conectó al servidor.
+- Pendientes: confirmar integridad y tamaño del ZIP en el Escritorio; verificar el estado operativo antes de desplegar.

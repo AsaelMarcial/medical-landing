@@ -168,6 +168,17 @@
   .cta-on-dark { @apply border border-white/50; }
   .menu-open .mobile-cta-bar { display: none; }
   .prose h2[id], #procedimientos { scroll-margin-top: 7rem; }
+  .btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-white px-5 py-3 font-semibold text-primary transition-colors hover:bg-primary hover:text-white; }
+  .btn-doctoralia { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-white transition-colors hover:bg-primary; }
+  #agenda-en-linea, #practica-clinica { scroll-margin-top: 6rem; }
+  .booking-widget-frame { @apply min-h-80 rounded-2xl border border-primary/15 bg-surface p-4 sm:p-6; }
+  .booking-widget-frame .doctoralia-widget { @apply flex min-h-64 items-center justify-center; }
+  .booking-widget-frame .doctoralia-widget.is-loaded { @apply block min-h-0; }
+  .doctoralia-widget iframe { width: 100% !important; max-width: 100%; border: 0; }
+  .gallery-grid { @apply grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4; }
+  .gallery-item { @apply m-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary/10; }
+  .gallery-item img { @apply block aspect-[4/5] h-auto w-full object-cover; }
+  .gallery-item figcaption { @apply px-3 py-3 text-sm leading-snug text-text-muted sm:px-4; }
 }
 
 @layer utilities {

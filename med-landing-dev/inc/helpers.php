@@ -135,48 +135,67 @@ function developer_get_memberships() {
     ];
 }
 
-function developer_get_doctor_photo_url($size = 'large', $format = 'jpg') {
-    $photos = [
-        'jpg' => [
-            'medium' => 'dredgar-profesional-720.jpg',
-            'large'  => 'dredgar-profesional-1080.jpg',
+/**
+ * Doctor photo variants. `portada` is the home hero (4:5, 1080x1350);
+ * `semblanza` is the About page portrait (4:5, 800x1000).
+ * Originals provided by the doctor live outside the theme; these are web derivatives.
+ */
+function developer_get_doctor_photo_files($variant = 'portada') {
+    $variants = [
+        'portada' => [
+            'jpg'  => ['small' => 'dredgar-portada-540.jpg', 'medium' => 'dredgar-portada-720.jpg', 'large' => 'dredgar-portada-1080.jpg'],
+            'webp' => ['small' => 'dredgar-portada-540.webp', 'medium' => 'dredgar-portada-720.webp', 'large' => 'dredgar-portada-1080.webp'],
+            'widths' => ['small' => 540, 'medium' => 720, 'large' => 1080],
+            'height_ratio' => 1.25,
         ],
-        'webp' => [
-            'small'  => 'dredgar-profesional-540.webp',
-            'medium' => 'dredgar-profesional-650.webp',
-            'large_mobile' => 'dredgar-profesional-720.webp',
-            'large'  => 'dredgar-profesional-1080.webp',
-        ],
-    ];
-
-    $format = isset($photos[$format]) ? $format : 'jpg';
-    $filename = isset($photos[$format][$size]) ? $photos[$format][$size] : $photos[$format]['large'];
-
-    return DEVELOPER_THEME_URI . '/assets/images/doctor/' . $filename;
-}
-
-function developer_get_doctor_photo_path($size = 'large', $format = 'jpg') {
-    $photos = [
-        'jpg' => [
-            'medium' => 'dredgar-profesional-720.jpg',
-            'large'  => 'dredgar-profesional-1080.jpg',
-        ],
-        'webp' => [
-            'small'  => 'dredgar-profesional-540.webp',
-            'medium' => 'dredgar-profesional-650.webp',
-            'large_mobile' => 'dredgar-profesional-720.webp',
-            'large'  => 'dredgar-profesional-1080.webp',
+        'semblanza' => [
+            'jpg'  => ['small' => 'dredgar-semblanza-540.jpg', 'large' => 'dredgar-semblanza-800.jpg'],
+            'webp' => ['small' => 'dredgar-semblanza-540.webp', 'large' => 'dredgar-semblanza-800.webp'],
+            'widths' => ['small' => 540, 'large' => 800],
+            'height_ratio' => 1.25,
         ],
     ];
 
-    $format = isset($photos[$format]) ? $format : 'jpg';
-    $filename = isset($photos[$format][$size]) ? $photos[$format][$size] : $photos[$format]['large'];
-
-    return DEVELOPER_THEME_DIR . '/assets/images/doctor/' . $filename;
+    return isset($variants[$variant]) ? $variants[$variant] : $variants['portada'];
 }
 
-function developer_has_doctor_photo() {
-    return file_exists(developer_get_doctor_photo_path('large'));
+function developer_get_doctor_photo_filename($size = 'large', $format = 'jpg', $variant = 'portada') {
+    $files = developer_get_doctor_photo_files($variant);
+    $format = in_array($format, ['jpg', 'webp'], true) ? $format : 'jpg';
+
+    return isset($files[$format][$size]) ? $files[$format][$size] : $files[$format]['large'];
+}
+
+function developer_get_doctor_photo_url($size = 'large', $format = 'jpg', $variant = 'portada') {
+    return DEVELOPER_THEME_URI . '/assets/images/doctor/' . developer_get_doctor_photo_filename($size, $format, $variant);
+}
+
+function developer_get_doctor_photo_path($size = 'large', $format = 'jpg', $variant = 'portada') {
+    return DEVELOPER_THEME_DIR . '/assets/images/doctor/' . developer_get_doctor_photo_filename($size, $format, $variant);
+}
+
+function developer_get_doctor_photo_srcset($format = 'webp', $variant = 'portada') {
+    $files = developer_get_doctor_photo_files($variant);
+    $parts = [];
+
+    foreach ($files['widths'] as $size => $width) {
+        if (isset($files[$format][$size])) {
+            $parts[] = esc_url(developer_get_doctor_photo_url($size, $format, $variant)) . ' ' . $width . 'w';
+        }
+    }
+
+    return implode(', ', $parts);
+}
+
+function developer_has_doctor_photo($variant = 'portada') {
+    return file_exists(developer_get_doctor_photo_path('large', 'jpg', $variant));
+}
+
+/**
+ * Square social image (with brand logo) used for Open Graph previews.
+ */
+function developer_get_social_image_url() {
+    return DEVELOPER_THEME_URI . '/assets/images/doctor/dredgar-og-1200.jpg';
 }
 
 function developer_get_service_categories() {

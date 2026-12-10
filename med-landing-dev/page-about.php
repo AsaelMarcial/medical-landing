@@ -18,6 +18,8 @@ $memberships = developer_get_memberships();
                     <div class="relative max-w-sm mx-auto lg:mx-0">
                         <?php get_template_part('template-parts/components/doctor-portrait', null, [
                             'loading' => 'eager',
+                            'variant' => 'semblanza',
+                            'sizes'   => '(min-width: 1024px) 24rem, 90vw',
                             'class'   => 'aspect-[4/5] w-full rounded-2xl object-cover shadow-xl',
                         ]); ?>
                         <div class="absolute -bottom-3 -right-3 w-full h-full border-2 border-gold/50 rounded-2xl -z-10"></div>

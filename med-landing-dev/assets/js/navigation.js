@@ -134,6 +134,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateScrollState();
+
+    // Doctoralia (Docplanner) widgets: inject the third-party script only when a
+    // widget is close to the viewport. Until then each widget is a profile link.
+    const doctoraliaWidgets = document.querySelectorAll('[data-doctoralia-widget]');
+    let doctoraliaRequested = false;
+
+    const markDoctoraliaLoaded = () => {
+        doctoraliaWidgets.forEach((widget) => {
+            if (widget.querySelector('iframe')) widget.classList.add('is-loaded');
+        });
+    };
+
+    const loadDoctoralia = () => {
+        if (doctoraliaRequested || document.getElementById('zl-widget-s')) return;
+        doctoraliaRequested = true;
+        const script = document.createElement('script');
+        script.id = 'zl-widget-s';
+        script.src = 'https://platform.docplanner.com/js/widget.js';
+        script.async = true;
+        script.addEventListener('load', () => {
+            const observer = new MutationObserver(markDoctoraliaLoaded);
+            doctoraliaWidgets.forEach((widget) => observer.observe(widget, { childList: true, subtree: true }));
+            markDoctoraliaLoaded();
+        });
+        document.body.appendChild(script);
+    };
+
+    if (doctoraliaWidgets.length) {
+        if ('IntersectionObserver' in window) {
+            const widgetObserver = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    widgetObserver.disconnect();
+                    loadDoctoralia();
+                }
+            }, { rootMargin: '600px 0px' });
+            doctoraliaWidgets.forEach((widget) => widgetObserver.observe(widget));
+        } else {
+            loadDoctoralia();
+        }
+    }
+
+    document.addEventListener('click', (event) => {
+        const booking = event.target.closest('[data-doctoralia-cta]');
+        if (booking) {
+            if (booking.getAttribute('href') === '#agenda-en-linea') loadDoctoralia();
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'doctoralia_click', {
+                    contact_method: 'doctoralia',
+                    placement: booking.dataset.ctaPlacement || 'content',
+                    language: document.documentElement.lang,
+                });
+            }
+        }
+    });
+
     document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-whatsapp-cta]');
         if (!link || typeof window.gtag !== 'function') return;

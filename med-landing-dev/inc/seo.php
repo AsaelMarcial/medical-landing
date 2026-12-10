@@ -25,7 +25,7 @@ function developer_get_seo_description() {
     if (is_singular() && has_excerpt()) {
         return wp_strip_all_tags(get_the_excerpt());
     }
-    return developer_text('Consulta de nefrología con el Dr. Edgar Eduardo Hernández Enríquez en Torre Hakim y Policlinica Óptima, Xalapa. Agenda por WhatsApp.', 'Nephrology consultation with Dr. Edgar Eduardo Hernández Enríquez at Torre Hakim and Policlinica Óptima, Xalapa. Book via WhatsApp.');
+    return developer_text('Consulta de nefrología con el Dr. Edgar Eduardo Hernández Enríquez en Torre Hakim y Policlinica Óptima, Xalapa. Agenda por WhatsApp o Doctoralia.', 'Nephrology consultation with Dr. Edgar Eduardo Hernández Enríquez at Torre Hakim and Policlinica Óptima, Xalapa. Book via WhatsApp or Doctoralia.');
 }
 add_filter('document_title_parts', static function ($parts) {
     return developer_rank_math_controls_frontend() ? $parts : ['title' => developer_get_seo_title()];
@@ -51,7 +51,7 @@ add_action('wp_head', static function () {
     $title = developer_get_seo_title();
     $description = developer_get_seo_description();
     $url = is_front_page() ? developer_get_home_url() : get_permalink();
-    $image = developer_get_doctor_photo_url('large');
+    $image = developer_get_social_image_url();
     foreach (['description' => $description, 'twitter:card' => 'summary_large_image', 'twitter:title' => $title, 'twitter:description' => $description, 'twitter:image' => $image] as $name => $value) {
         printf('<meta name="%s" content="%s">' . "\n", esc_attr($name), esc_attr($value));
     }
@@ -91,3 +91,23 @@ add_filter('rank_math/json_ld', static function ($data) {
     }
     return $data;
 }, 99);
+
+/**
+ * Social preview image when Rank Math controls the frontend.
+ * Rank Math prints no og:image for pages without a featured image, so the
+ * branded square portrait is used to keep WhatsApp/Facebook previews consistent.
+ */
+add_action('wp_head', static function () {
+    if (!developer_rank_math_controls_frontend() || is_admin() || is_feed() || is_404() || is_search()) {
+        return;
+    }
+    if (is_singular() && has_post_thumbnail()) {
+        return;
+    }
+    $image = developer_get_social_image_url();
+    $alt = sprintf(__('Retrato profesional de %s', 'med-landing-dev'), developer_get_doctor_name());
+    foreach (['og:image' => $image, 'og:image:secure_url' => $image, 'og:image:width' => '1200', 'og:image:height' => '1200', 'og:image:type' => 'image/jpeg', 'og:image:alt' => $alt] as $property => $value) {
+        printf('<meta property="%s" content="%s">' . "\n", esc_attr($property), esc_attr($value));
+    }
+    printf('<meta name="twitter:image" content="%s">' . "\n", esc_url($image));
+}, 30);

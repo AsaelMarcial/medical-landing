@@ -1,1 +1,4 @@
 med-landing-dev/node_modules/
+
+# Fotos originales del médico (pueden contener datos de pacientes); no publicar
+imagenes-nuevas/
