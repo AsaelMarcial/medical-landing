@@ -22,7 +22,7 @@ function developer_get_seo_title() {
     return get_the_title() . developer_text(' | Nefrólogo en Xalapa', ' | Nephrologist in Xalapa');
 }
 function developer_get_seo_description() {
-    if (is_singular() && has_excerpt()) {
+    if (!is_front_page() && is_singular() && has_excerpt()) {
         return wp_strip_all_tags(get_the_excerpt());
     }
     return developer_text('Consulta de nefrología con el Dr. Edgar Eduardo Hernández Enríquez en Torre Hakim y Policlinica Óptima, Xalapa. Agenda por WhatsApp o Doctoralia.', 'Nephrology consultation with Dr. Edgar Eduardo Hernández Enríquez at Torre Hakim and Policlinica Óptima, Xalapa. Book via WhatsApp or Doctoralia.');

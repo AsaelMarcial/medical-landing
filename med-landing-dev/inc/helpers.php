@@ -776,7 +776,7 @@ function developer_get_locations() {
             'region'       => 'Veracruz',
             'venue'        => 'Torre Hakim',
             'office'       => 'Local 909',
-            'address'      => 'Torre Hakim | Local 909',
+            'address'      => developer_text('C. Jesús Reyes Heroles 36, Xalapa, Veracruz. Torre Hakim, Local 909.', 'C. Jesús Reyes Heroles 36, Xalapa, Veracruz. Torre Hakim, Office 909.'),
             'maps_url'     => 'https://maps.app.goo.gl/JJZw4PL8UMG7SBa17',
             'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3760.0004230665904!2d-96.9308932!3d19.5415954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85db31b1581ad18f%3A0xf724115dac0f89e0!2sNefr%C3%B3logo%20%7C%20Dr.%20Edgar%20E.%20Hern%C3%A1ndez%20Enr%C3%ADquez!5e0!3m2!1ses!2smx!4v1780886089045!5m2!1ses!2smx',
             'latitude'     => 19.5415954,

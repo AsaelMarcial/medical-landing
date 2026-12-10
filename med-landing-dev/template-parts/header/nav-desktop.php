@@ -30,7 +30,8 @@
             <!-- Desktop CTA -->
             <div class="hidden xl:flex flex-shrink-0 items-center gap-3">
                 <?php get_template_part('template-parts/components/language-switcher', null, ['variant' => 'desktop']); ?>
-                <?php developer_whatsapp_button(['placement' => 'header', 'class' => 'text-sm']); ?>
+                <?php developer_booking_button(['placement' => 'header', 'class' => 'text-sm', 'label' => developer_text('Agendar cita', 'Book now')]); ?>
+                <?php developer_whatsapp_button(['placement' => 'header', 'class' => 'text-sm', 'label' => 'WhatsApp']); ?>
             </div>
 
             <div class="flex flex-shrink-0 items-center gap-1.5 xl:hidden">

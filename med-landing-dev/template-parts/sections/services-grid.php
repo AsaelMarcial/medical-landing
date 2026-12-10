@@ -26,7 +26,7 @@ $diseases = developer_get_services_by_category('enfermedades');
                         <?php else : ?>
                             <div class="flex h-full flex-col">
                         <?php endif; ?>
-                                <div class="mb-4 flex items-start justify-between gap-4">
+                                <div class="mb-3 flex items-start justify-between gap-4 sm:mb-4">
                                     <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-primary/10 bg-gold/20 text-accent transition-colors group-hover:bg-secondary/20 group-hover:text-primary">
                                         <?php echo developer_get_service_icon_svg($service['icon'] ?? 'kidney'); ?>
                                     </span>
@@ -37,7 +37,7 @@ $diseases = developer_get_services_by_category('enfermedades');
                                 <h3 class="text-xl font-bold leading-snug text-primary transition-colors group-hover:text-secondary">
                                     <?php echo esc_html($service['title']); ?>
                                 </h3>
-                                <p class="mt-3 text-base leading-relaxed text-text-muted">
+                                <p class="mt-3 hidden text-base leading-relaxed text-text-muted sm:block">
                                     <?php echo esc_html(wp_trim_words($service['excerpt'], 22)); ?>
                                 </p>
                                 <span class="mt-auto inline-flex min-h-12 items-center pt-4 text-sm font-semibold text-secondary transition-colors group-hover:text-accent">
@@ -60,7 +60,7 @@ $diseases = developer_get_services_by_category('enfermedades');
             <a href="<?php echo esc_url(developer_get_page_url('servicios')); ?>" class="social-link">
                 <?php esc_html_e('Ver todos los servicios', 'med-landing-dev'); ?>
             </a>
-            <?php developer_whatsapp_button(['placement' => 'services']); ?>
+            <?php developer_booking_button(['placement' => 'services']); ?>
         </div>
     </div>
 </section>

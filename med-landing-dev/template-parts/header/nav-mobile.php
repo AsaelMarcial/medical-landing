@@ -51,6 +51,7 @@
 
             <!-- Mobile CTAs -->
             <div class="mt-8 pt-8 border-t border-surface space-y-4">
+                <?php developer_booking_button(['placement' => 'mobile-menu', 'class' => 'w-full text-sm']); ?>
                 <?php developer_whatsapp_button(['placement' => 'mobile-menu', 'class' => 'w-full text-sm']); ?>
             </div>
         </nav>

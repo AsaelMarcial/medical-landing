@@ -25,19 +25,22 @@ function developer_output_schema() {
         }
         $graph[] = $entity;
     }
-    $graph[] = [
+    $graph[] = array_filter([
         '@type' => 'Physician', '@id' => $root . '#physician',
         'name' => developer_get_doctor_name(), 'url' => $root,
         'description' => developer_get_doctor_description(), 'medicalSpecialty' => 'Nephrology',
         'image' => developer_get_doctor_photo_url('large'), 'location' => $offices,
         'sameAs' => array_values(array_filter([developer_get_facebook_url(), developer_get_instagram_url(), developer_get_doctoralia_url()])),
+        'potentialAction' => developer_get_doctoralia_url() ? ['@type' => 'ReserveAction', 'name' => developer_text('Agendar cita en línea', 'Book an appointment online'), 'target' => ['@type' => 'EntryPoint', 'urlTemplate' => developer_get_doctoralia_url(), 'inLanguage' => developer_text('es-MX', 'en')]] : null,
         'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'Appointments via WhatsApp or Doctoralia', 'url' => developer_get_whatsapp_url(), 'availableLanguage' => ['Spanish', 'English']],
         'identifier' => [
             ['@type' => 'PropertyValue', 'name' => 'Cédula profesional', 'value' => $credentials['professional_license']],
             ['@type' => 'PropertyValue', 'name' => 'Cédula de especialidad', 'value' => $credentials['specialty_license']],
             ['@type' => 'PropertyValue', 'name' => 'COFEPRIS', 'value' => $credentials['cofepris']],
         ],
-    ];
+    ], static function ($value) {
+        return null !== $value;
+    });
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>' . "\n";
 }
 add_action('wp_head', 'developer_output_schema');

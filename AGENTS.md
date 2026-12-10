@@ -9,7 +9,7 @@ Landing page premium para un médico nefrólogo con consultorios en dos sedes en
 - **JS Interactivo**: Alpine.js (menú mobile, accordions, modals)
 - **Animaciones**: GSAP (scroll reveals, fade-ins)
 - **SEO**: RankMath SEO
-- **Citas**: exclusivamente WhatsApp; Fluent Forms se desactiva conservando datos
+- **Citas**: WhatsApp + Doctoralia (widgets calendario/botón, perfil `edgar-e-hernandez-enriquez`, script cargado de forma diferida); Fluent Forms se desactiva conservando datos
 - **Multilenguaje**: Polylang (ES principal + EN)
 - **Cache**: LiteSpeed Cache (producción)
 - **CDN**: Cloudflare (producción)
@@ -110,6 +110,8 @@ npm run build
 - La identidad visual autorizada es **Dr. Edgar E. Hernández — Nefrología**.
 - El nombre público completo autorizado para contenido y schema es **Dr. Edgar Eduardo Hernández Enríquez**.
 - Los originales de `med-landing-dev/graficos/` no se modifican; usar derivados web desde `assets/images/brand/` y `assets/images/doctor/`.
+- Desde 1.8.0 la portada usa la foto de estudio entregada por el médico (nov-2026); el retrato `dredgar_profesional` anterior ya no es válido. Fotos originales del médico en `imagenes-nuevas/` (fuera de Git por privacidad); derivados en `assets/images/doctor/` y `assets/images/gallery/`.
+- Plan y avance de la versión en curso: `PLAN-AJUSTES-1.8.0.md`.
 - Credenciales integradas con cautela: Céd. Prof. `11751221`, Céd. Esp. `14852016`, certificación CMN `2025-2030`, COFEPRIS `2530092002A00059`.
 - No publicar años de experiencia, cifras de pacientes, horarios, servicios adicionales ni claims clínicos sin evidencia validada.
 

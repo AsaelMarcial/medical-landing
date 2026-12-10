@@ -3,6 +3,14 @@
 > Fuente viva de verdad del proyecto. Leer este archivo completo antes de trabajar.
 > Actualizar el estado afectado y agregar una entrada acumulativa a la bitácora después de cada cambio.
 
+### Versión 1.8.0 — 2026-12-09 (prevalece sobre bloques anteriores)
+
+- Portada nueva: foto de estudio del médico (nov-2026), derivado 4:5 sin logotipo incrustado (`assets/images/doctor/dredgar-portada-*`). El retrato `dredgar-profesional-*` se retiró del tema por indicación del médico. Sobre el Doctor y la vista previa de Home usan `dredgar-semblanza-*`. Imagen social Open Graph cuadrada con logo `dredgar-og-1200.jpg` (Rank Math no imprimía `og:image`).
+- Galería «Práctica clínica» en Home con 8 fotos curadas (`assets/images/gallery/`). Excluidas por privacidad/derechos: documento de laboratorio de paciente, ilustración de Oxford University Press, tarjeta de otra médica y foto con rostros de terceros.
+- Citas: **WhatsApp + Doctoralia**. Widget calendario en la nueva sección `#agenda-en-linea` (Home y Contacto), widget botón en `/nefrologo-xalapa/`, enlace «Agenda en línea» en el hero. `platform.docplanner.com/js/widget.js` se inyecta solo cuando un widget se acerca a la pantalla. Perfil en `sameAs`. Slug editable en Customizer (`doctoralia_slug`).
+- Rama `codex/doctoralia-galeria-180`, commit `bb59fab`. Plan y avance detallado: `PLAN-AJUSTES-1.8.0.md`.
+- Pendiente con el médico: aviso de privacidad aprobado no menciona a Doctoralia como tercero que trata datos; pies de foto; consentimiento de pacientes visibles; `graficos/dredgar_profesional.png` (retrato ya inválido) sigue en la carpeta de originales y es accesible públicamente en el servidor.
+
 ### Estado documental — 2026-12-09
 
 - Se añadió `TRANSFERENCIA-CONTEXTO.md` como guía compacta de continuidad para otro chat/IA. Resume decisiones actuales y advierte sobre datos históricos desactualizados.
@@ -1157,3 +1165,13 @@ Copiar esta estructura al final:
 - Seguridad: no se incorporan contraseñas, llaves privadas, tokens ni `DEPLOYMENT.md` del VPS. Se documenta la ruta privada de acceso y la rotación pendiente.
 - Validación: se revisaron instrucciones, contexto maestro, estado Git, rama/remoto, package.json, guía de despliegue, revisión clínica y estructura de assets. La fecha/estado productivo y TLS requieren comprobación en vivo; no se conectó al servidor.
 - Pendientes: confirmar integridad y tamaño del ZIP en el Escritorio; verificar el estado operativo antes de desplegar.
+
+
+### 2026-12-09 — Versión 1.8.0: portada nueva, galería y Doctoralia
+
+- Objetivo: reemplazar el retrato inválido por las fotos nuevas del médico, agregar una galería de práctica clínica e integrar la agenda de Doctoralia que el médico contrató; publicar en producción.
+- Archivos: `inc/booking.php` (nuevo), `template-parts/components/doctoralia-widget.php` (nuevo), `template-parts/sections/booking.php` y `gallery.php` (nuevos), `doctor-portrait.php`, `hero.php`, `about-preview.php`, `front-page.php`, `page-about.php`, `page-contact.php`, `page-location.php`, `inc/helpers.php`, `inc/seo.php`, `inc/schema-markup.php`, `functions.php`, `assets/js/navigation.js`, `assets/css/src/main.css` + compilados, `build-css.js`, `package.json`, imágenes en `assets/images/doctor/` y `assets/images/gallery/`; docs `AGENTS.md`, `CLAUDE.md`, `PLAN-AJUSTES-1.8.0.md` (nuevo), `.gitignore`.
+- Decisiones: portada = foto de estudio (#1 de `imagenes-nuevas/`) con logo retirado del derivado; OG cuadrada con logo; semblanza = foto formal exterior; 8 fotos de galería, excluidas las que exponen datos de paciente, derechos de terceros, tarjeta de otra médica o rostros sin consentimiento. Citas WhatsApp + Doctoralia; script Docplanner diferido por IntersectionObserver con enlace al perfil como respaldo. `imagenes-nuevas/` fuera de Git (repo público). No se modificaron textos legales aprobados ni `graficos/`.
+- Publicación: rama `codex/doctoralia-galeria-180`, commits `bb59fab` (1.8.0, en producción) y `18672db` (ancho del widget botón; en GitHub, pendiente de desplegar al cierre de esta entrada). Respaldo previo en `/opt/med-landing-dev/backups/20261209-before-180/` (SQL 338 KB con 29 tablas, `repo-commit.txt` = `fa4f8fb`, tar del tema 1.7.1). Staging actualizado por `git archive` (respaldo de su tema anterior incluido). Producción: checkout de la rama, lint PHP 44/44, caché `/var/cache/nginx/med-landing` limpiada; sin reinicios ni cambios en otros proyectos.
+- Validación: build Tailwind 4.3.0, `node --check`; staging y producción con 200 en `/`, `/en/`, `/contacto/`, `/nefrologo-xalapa/`, `/sobre-el-doctor/`, marcadores presentes, un solo `og:image`, sin `dredgar-profesional`, logs sin fatal/warning. Navegador: hero, galería y calendario Doctoralia (iframe 739 px, muestra Torre Hakim Local 909 y segunda dirección) correctos en escritorio; móvil 375 px sin desbordamiento ES/EN; sin errores de consola. Se detectó y corrigió que el widget botón no se dibujaba con 300 px de ancho.
+- Pendientes: aviso de privacidad debe mencionar Doctoralia como tercero (requiere aprobación del médico); confirmar pies de foto y consentimiento de pacientes visibles; decidir retiro de `graficos/dredgar_profesional.png` (público en el servidor); Lighthouse tras 1.8.0; fusionar a `main`; riesgos del servidor (3306/8081, SSH root por contraseña, respaldos automáticos externos, email admin, plugins, enumeración de usuarios REST).

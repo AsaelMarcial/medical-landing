@@ -177,6 +177,12 @@
   .doctoralia-widget iframe { width: 100% !important; max-width: 100%; border: 0; }
   .doctoralia-widget-button { width: 100%; max-width: 24rem; }
   .doctoralia-widget-button.is-loaded { min-height: 13rem; }
+  .faq-list { @apply divide-y divide-primary/10 rounded-2xl border border-primary/15 bg-white; }
+  .faq-item summary { @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-primary; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; @apply text-2xl font-normal text-accent; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { @apply px-5 pb-5 text-base leading-relaxed text-text-muted; }
   .gallery-grid { @apply grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4; }
   .gallery-item { @apply m-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary/10; }
   .gallery-item img { @apply block aspect-[4/5] h-auto w-full object-cover; }

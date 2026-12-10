@@ -23,7 +23,7 @@ $lang = 'en' === developer_get_current_language() ? 'en' : 'es';
                             src="<?php echo esc_url(developer_get_gallery_image_url($item['file'], 800)); ?>"
                             srcset="<?php echo esc_url(developer_get_gallery_image_url($item['file'], 400)); ?> 400w, <?php echo esc_url(developer_get_gallery_image_url($item['file'], 800)); ?> 800w"
                             sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 50vw"
-                            alt="<?php echo esc_attr($item[$lang]); ?>"
+                            alt=""
                             width="800"
                             height="1000"
                             loading="lazy"
